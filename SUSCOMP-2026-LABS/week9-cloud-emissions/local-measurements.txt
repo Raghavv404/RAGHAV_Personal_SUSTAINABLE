@@ -1,0 +1,21 @@
+Measured on the MacBook Air (M1), 2026-12-01 21:24 CET. wget is not installed, so curl was used.
+MNIST download (11,490,434 bytes), total time incl. connection setup:
+run 1: 1.600193 s  (7180735 B/s)
+run 2: 1.559194 s  (7369489 B/s)
+run 3: 0.923897 s  (12437122 B/s)
+ping -c 5 www.storage.googleapis.com: 5/5 received, min/avg/max/stddev = 19.352/21.178/23.618/1.693 ms
+traceroute www.storage.googleapis.com (own-network and ISP addresses removed):
+ 1  home router       4.799 3.922 4.348 ms
+ 2  ISP access        10.363 20.593 12.949 ms
+ 3  ISP core (T-2)    13.397 13.830 18.929 ms
+ 4  ISP core (T-2)    9.659 ms / google.peering.cz 22.975 21.548 ms
+ 5  google.peering.cz 32.390 ms / lcprga-af-in-f27.1e100.net (142.251.38.155) 27.393 21.477 ms
+
+Upload Mac -> Colab, 2026-12-27 14:35-14:37 CET. Third session: North Charleston, South Carolina, US (us-east1), CPU only.
+File: first 9,000,000 bytes of mnist.npz (head -c 9000000), sent through Colab's Files panel, not files.upload().
+Timed in the browser: start of first PUT to end of last PUT. 9 sequential requests, 12,000,933 bytes sent per upload.
+warm-up: not timed (timer not installed yet)
+run 1: 9.6733 s  requests (ms): 727 510 653 568 527 530 5175 589 393
+run 2: 5.8847 s  requests (ms): 1223 937 559 572 546 581 525 540 401
+run 3: 7.2776 s  requests (ms): 2784 536 717 541 518 640 576 566 396
+SHA-256 of all uploaded copies matched the local file: 262ec32decafb2d2468cb34a2271df860585a4d82e3f2a832edf64e7c5adb6f0

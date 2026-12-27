@@ -1,0 +1,23 @@
+Colab session, 2026-12-01 (Tesla T4, 2 vCPU Intel Xeon @ 2.00GHz, family 6 model 85 stepping 3, avx512 yes / avx512_vnni no, L3 38.5 MiB)
+nvidia-smi before any GPU use (20:26:37 UTC): P8, 11W / 70W, 59C, driver 580.82.07, CUDA 13.0
+CPU power: 2 vCPUs of a 56-thread, 165 W chip -> about 5.9 W at full load
+is_available 0.13785 s | first GPU use 0.26288 s | second 0.00017 s
+nvidia-smi after context: P0, 29.46 W, limit 70.00 W
+matmul run 1: cpu 22.608 s 111 GFLOP/s 133 J 53.29 mJ/GFLOP | cuda 7.219 s 3463 GFLOP/s 483 J 66.9 W 19.31 mJ/GFLOP
+matmul run 2: cpu 21.947 s 114 GFLOP/s 129 J 51.73 mJ/GFLOP | cuda 7.754 s 3224 GFLOP/s 518 J 66.8 W 20.73 mJ/GFLOP
+matmul run 3: cpu 21.520 s 116 GFLOP/s 127 J 50.73 mJ/GFLOP | cuda 8.227 s 3039 GFLOP/s 548 J 66.6 W 21.93 mJ/GFLOP
+ipinfo: Las Vegas, Nevada, US, Google LLC -> us-west4, 2025: 360.00 gCO2e/kWh grid, CFE 0.65
+wget MNIST on Colab (11,490,434 bytes; rounded times): 0.04 s (296 MB/s) | 0.05 s (200 MB/s) | 0.03 s (338 MB/s)  (wget MB = MiB)
+ping on Colab: www.storage.googleapis.com -> 104.154.125.27, 5/5, 0.266/0.330/0.408/0.045 ms (wget used 142.250.101.207 for storage.googleapis.com)
+traceroute on Colab: hop 1 172.28.0.1 0.043 0.008 0.005 ms; hops 2-10 no reply; hop 11 = 104.154.125.27 0.332 ms
+Electricity Maps 2026-12-01 21:30 CET (lifecycle, flow-traced, preliminary estimates):
+ Nevada Power (12:30 local): 248 g/kWh, 59% carbon-free, 55% renewable; solar 2.4, gas 1.5, imports 1.4, unknown 0.3, wind 0.1 GW; load 4.02 GW
+ Slovenia (21:30): 383 g/kWh, 57% carbon-free, 33% renewable; nuclear 0.7, coal 0.7, hydro 0.4, gas 0.2, imports 1.0, exports 1.2 GW; load 1.89 GW
+YearPredictionMSD: download 211,011,981 bytes in 2.5 s (82.1 MB/s); unzip + parse 9.79 s. Python 3.13.
+Idle 20 s: CPU 0.4 W (estimated), GPU 34.9 W (measured)
+REFERENCE_INTENSITY set to 220 (week 2 value)
+Confirmed in kernel: us-west4, carbon_intensity 360.0, REFERENCE_INTENSITY 220, cpu_power_w 5.892857, idle_cpu_w 0.447921, idle_gpu_w 34.916637, idle_s 19.8846
+12 training runs: see training-runs.csv (in run order)
+Optional large batch (65536), slices, 100 epochs: see largebatch-runs.csv (GPU runs had only 4 samples: energy unreliable)
+First VM disconnected before the 2,000-epoch optional test finished. Second session (22:24 CET): The Dalles, Oregon, US, Tesla T4
+synchronize test, 100x 5000x5000 matmul, s without sync / with sync: 0.0024004 / 6.347576 | 0.0033786 / 6.540534 | 0.0021255 / 6.761853
